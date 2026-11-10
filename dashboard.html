@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Library Dashboard</h1>
+
+<table border="1">
+    <tr>
+        <th>Module</th>
+        <th>Total</th>
+        <th>Go To</th>
+    </tr>
+    <tr>
+        <td>Author</td>
+        <td>{{ author_count }}</td>
+        <td><a href="{{ url_for('authors') }}">Open</a></td>
+    </tr>
+    <tr>
+        <td>Book</td>
+        <td>{{ book_count }}</td>
+        <td><a href="{{ url_for('books') }}">Open</a></td>
+    </tr>
+    <tr>
+        <td>Student</td>
+        <td>{{ student_count }}</td>
+        <td><a href="{{ url_for('students') }}">Open</a></td>
+    </tr>
+    <tr>
+        <td>Books currently borrowed</td>
+        <td>{{ borrowed_count }}</td>
+        <td><a href="{{ url_for('borrowed_book') }}">Open</a></td>
+    </tr>
+</table>
+{% endblock %}

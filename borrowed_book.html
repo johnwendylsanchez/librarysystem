@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}Borrowed Book{% endblock %}
+{% block content %}
+<h1>Borrowed Book</h1>
+
+<h2>1. Inquire Book Availability</h2>
+<form method="get">
+    <label>Search by Book Title</label>
+    <input type="text" name="q" value="{{ query }}">
+    <button type="submit">Search</button>
+    <a href="{{ url_for('borrowed_book') }}">Reset</a>
+</form>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Total Copies</th>
+        <th>Currently Borrowed</th>
+        <th>Available</th>
+    </tr>
+    {% for r in availability %}
+    <tr>
+        <td>{{ r.bookTitle }}</td>
+        <td>{{ r.author }}</td>
+        <td>{{ r.bookCopies }}</td>
+        <td>{{ r.borrowedCount }}</td>
+        <td>{{ r.available }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No books found.</td></tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h2>2. Borrow a Book</h2>
+{% if books|length == 0 %}
+    <p>No available books to borrow right now.</p>
+{% elif students|length == 0 %}
+    <p>Add a student first before borrowing a book.</p>
+{% else %}
+<form method="post">
+    <label>Book</label><br>
+    <select name="bookID" required>
+        <option value="">-- Select a book --</option>
+        {% for b in books %}
+        <option value="{{ b.bookID }}">
+            {{ b.bookTitle }} by {{ b.authFName }} {{ b.authLName }}
+            ({{ b.bookCopies - b.borrowedCount }} available)
+        </option>
+        {% endfor %}
+    </select><br>
+    <label>Student</label><br>
+    <select name="studID" required>
+        <option value="">-- Select a student --</option>
+        {% for s in students %}
+        <option value="{{ s.studID }}">{{ s.studFName }} {{ s.studLName }}</option>
+        {% endfor %}
+    </select><br>
+    <button type="submit">Borrow Book</button>
+</form>
+{% endif %}
+
+<hr>
+
+<h2>3. Borrowed Books (Not Yet Returned)</h2>
+<table border="1">
+    <tr>
+        <th>Book</th>
+        <th>Student</th>
+        <th>Borrow Date</th>
+        <th>Action</th>
+    </tr>
+    {% for row in borrowed_rows %}
+    <tr>
+        <td>{{ row.bookTitle }}</td>
+        <td>{{ row.studFName }} {{ row.studLName }}</td>
+        <td>{{ row.borrowDate }}</td>
+        <td>
+            <a href="{{ url_for('return_book', borrow_id=row.borrowID) }}"
+               onclick="return confirm('Mark this book as returned?');">Return</a>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No borrowed books right now.</td></tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<h2>4. Returned Books</h2>
+<table border="1">
+    <tr>
+        <th>Book</th>
+        <th>Student</th>
+        <th>Borrow Date</th>
+        <th>Return Date</th>
+    </tr>
+    {% for row in returned_rows %}
+    <tr>
+        <td>{{ row.bookTitle }}</td>
+        <td>{{ row.studFName }} {{ row.studLName }}</td>
+        <td>{{ row.borrowDate }}</td>
+        <td>{{ row.returnDate }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No returned books yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

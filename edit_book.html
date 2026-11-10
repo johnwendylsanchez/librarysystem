@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Edit Book{% endblock %}
+
+{% block content %}
+<h1>Edit Book</h1>
+
+<form method="post">
+    <label>Book Title</label>
+    <input type="text" name="bookTitle" value="{{ book.bookTitle }}" required>
+
+    <label>Copies</label>
+    <input type="number" name="bookCopies" min="0" value="{{ book.bookCopies }}" required>
+
+    <label>Author</label>
+    <select name="authID" required>
+        {% for a in authors %}
+        <option value="{{ a.authID }}" {% if a.authID == book.authID %}selected{% endif %}>
+            {{ a.authFName }} {{ a.authLName }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Save Changes</button>
+    <a href="{{ url_for('books') }}">Cancel</a>
+</form>
+{% endblock %}

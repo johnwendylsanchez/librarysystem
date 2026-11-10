@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Edit Author{% endblock %}
+
+{% block content %}
+<h1>Edit Author</h1>
+
+<form method="post">
+    <label>Last Name</label>
+    <input type="text" name="authLName" value="{{ author.authLName }}" required>
+
+    <label>First Name</label>
+    <input type="text" name="authFName" value="{{ author.authFName }}" required>
+
+    <label>Middle Name</label>
+    <input type="text" name="authMName" value="{{ author.authMName or '' }}">
+
+    <button type="submit">Save Changes</button>
+    <a href="{{ url_for('authors') }}">Cancel</a>
+</form>
+{% endblock %}
